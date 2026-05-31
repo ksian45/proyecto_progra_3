@@ -51,3 +51,31 @@ def verificar_catedratico(carnet, password):
     resultado = cursor.fetchone()
     conn.close()
     return resultado
+
+def obtener_todos_estudiantes():
+    conn = conectar()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM personas WHERE tipo != 'catedratico'")
+    estudiantes = cursor.fetchall()
+    conn.close()
+    return estudiantes
+
+def eliminar_todos_estudiantes():
+    conn = conectar()
+    cursor = conn.cursor()
+    # Eliminar registros de ingreso asociados a estudiantes
+    cursor.execute("DELETE FROM registros_ingreso WHERE carnet IN (SELECT carnet FROM personas WHERE tipo != 'catedratico')")
+    # Eliminar personas que no sean catedráticos
+    cursor.execute("DELETE FROM personas WHERE tipo != 'catedratico'")
+    conn.commit()
+    conn.close()
+
+def obtener_siguiente_carnet():
+    conn = conectar()
+    cursor = conn.cursor()
+    cursor.execute("SELECT MAX(CAST(carnet AS UNSIGNED)) FROM personas WHERE carnet LIKE '2025%'")
+    max_carnet = cursor.fetchone()[0]
+    conn.close()
+    if max_carnet is None:
+        return "202500001"
+    return str(max_carnet + 1)

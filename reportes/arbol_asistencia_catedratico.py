@@ -110,8 +110,8 @@ def abrir_arbol_catedratico(datos_catedratico):
                     asunto=f"Asistencia confirmada {seccion} - {fecha}",
                     mensaje=f"Adjuntamos el listado oficial de asistencia para la sección {seccion}.",
                     archivo_adjunto=pdf_path,
-                    remitente="tucorreo@gmail.com",   # Configura tus credenciales
-                    password="tucontraseña"
+                    remitente="notificacionesumgbiometria@gmail.com",   # Configura tus credenciales
+                    password="mvpdtuyfbylnsnys"
                 )
                 messagebox.showinfo("Éxito", f"Asistencia confirmada y PDF enviado a {correo_catedratico}")
             else:
