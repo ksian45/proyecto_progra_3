@@ -1,0 +1,29 @@
+# Entorno virtual
+venv/
+env/
+.env
+
+# Archivos de caché y compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Carpetas con archivos generados (fotos y PDFs)
+fotos/
+pdfs/
+
+# Archivos temporales de QR o fotos
+temp_*.png
+*_temp.jpg
+
+# Configuración de IDE
+.vscode/
+.idea/
+
+# Configuración de base de datos (si creas un config.py)
+config.py
+
+# Archivos de sistema
+Thumbs.db
+.DS_Store
